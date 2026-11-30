@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/IntelligenceModding/MissingEnchantments/refs/heads/assets/Project%20Title.png" alt="Missing Enchantments" width="900">
+</p>
+
 ## Our Pledge
 
 We are committed to making participation in Missing Enchantments a welcoming and harassment-free experience for everyone, regardless of age, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, sex characteristics, sexual identity, or sexual orientation.
@@ -41,7 +45,7 @@ Disagreement itself is not a violation of this Code of Conduct as long as it rem
 
 ## Enforcement
 
-The project owner is responsible for interpreting and enforcing these standards.
+The project owner and authorized Intelligence Modding team members are responsible for interpreting and enforcing these standards.
 
 They may edit, hide, lock, reject, or remove comments, issues, pull requests, commits, or other contributions that violate this Code of Conduct.
 
@@ -58,7 +62,11 @@ Moderation decisions will be made as fairly and consistently as reasonably possi
 
 ## Reporting
 
-Abusive, harassing, or otherwise unacceptable behavior may be reported privately by opening a [GitHub issue][new-issue] or, if the behavior concerns the content of an issue itself, by contacting the project owner directly through GitHub.
+Abusive, harassing, or otherwise unacceptable behavior may be reported privately to:
+
+**report AT intelligence-modding DOT de**
+
+Reports may be reviewed by the project owner or authorized Intelligence Modding team members.
 
 Please include enough information to understand the situation, such as relevant links, screenshots, or descriptions where appropriate.
 
@@ -74,5 +82,4 @@ The original Contributor Covenant is available at:
 
 https://www.contributor-covenant.org/version/2/0/code_of_conduct.html
 
-[new-issue]: https://github.com/IntelligenceModding/MissingEnchantments/issues/new/choose "Create a New Issue"
 [homepage]: https://www.contributor-covenant.org
