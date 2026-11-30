@@ -1,0 +1,25 @@
+{
+  "type": "missingenchantments:enchanted_book",
+  "enchantment": "missingenchantments:auto_reel",
+  "replace_first": true,
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:gameplay/fishing"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type_specific": {
+          "type": "minecraft:fishing_hook",
+          "in_open_water": true
+        }
+      }
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.001
+    }
+  ]
+}

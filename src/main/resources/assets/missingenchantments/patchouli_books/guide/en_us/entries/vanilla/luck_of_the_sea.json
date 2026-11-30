@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.page1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:minecraft:enchantable/fishing",
+      "title": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.luck_of_the_sea.compat"
+    }
+  ]
+}

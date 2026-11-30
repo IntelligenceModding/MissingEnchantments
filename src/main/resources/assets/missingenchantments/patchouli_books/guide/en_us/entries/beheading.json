@@ -1,0 +1,32 @@
+{
+  "name": "item.missingenchantments.guide.entry.beheading.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:skeleton_skull",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "item.missingenchantments.guide.entry.beheading.effects"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.beheading.chances_title",
+      "text": "item.missingenchantments.guide.entry.beheading.chances"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:minecraft:enchantable/sharp_weapon",
+      "title": "item.missingenchantments.guide.entry.beheading.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.beheading.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.beheading.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.beheading.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.beheading.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.beheading.compatibility"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "item.missingenchantments.guide.category.anvil.name",
+  "description": "item.missingenchantments.guide.category.anvil.description",
+  "icon": "minecraft:anvil",
+  "sortnum": 1
+}

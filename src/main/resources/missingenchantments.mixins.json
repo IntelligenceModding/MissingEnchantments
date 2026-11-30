@@ -1,0 +1,37 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.artemis.missingenchantments.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnvilMenuMixin",
+    "AxeItemMixin",
+    "CommonHooksMixin",
+    "CrossbowItemMixin",
+    "EntityMixin",
+    "ExperienceOrbMixin",
+    "FireworkRocketAccessor",
+    "FishingHookMixin",
+    "FishingRodItemMixin",
+    "HealOrHarmMobEffectMixin",
+    "ItemEntityAccessor",
+    "LevelChunkMixin",
+    "LivingEntityMixin",
+    "LootPoolSingletonContainerMixin",
+    "MobEffectInstanceAccessor",
+    "NestedLootTableAccessor",
+    "PiglinAiMixin",
+    "PlayerMixin",
+    "ProjectileAccessor",
+    "ServerLevelMixin",
+    "ServerPlayerGameModeMixin",
+    "ShulkerBulletAccessor",
+    "TreeFeatureMixin"
+  ],
+  "client": [
+    "ItemInHandRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

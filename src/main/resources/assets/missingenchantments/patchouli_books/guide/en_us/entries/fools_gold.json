@@ -1,0 +1,27 @@
+{
+  "name": "item.missingenchantments.guide.entry.fools_gold.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:golden_chestplate",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "item.missingenchantments.guide.entry.fools_gold.effects"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:missingenchantments:enchantable/fools_gold",
+      "title": "item.missingenchantments.guide.entry.fools_gold.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.fools_gold.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.fools_gold.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.fools_gold.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.fools_gold.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.fools_gold.compatibility"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.sharpness.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.sharpness.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.sharpness.page1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:minecraft:enchantable/sharp_weapon",
+      "title": "item.missingenchantments.guide.entry.vanilla.sharpness.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.sharpness.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.sharpness.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.sharpness.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.sharpness.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.sharpness.compat"
+    }
+  ]
+}

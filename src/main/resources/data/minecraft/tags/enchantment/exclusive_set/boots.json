@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "missingenchantments:lava_walker",
+    "missingenchantments:void_walker"
+  ]
+}

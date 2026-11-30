@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.binding_curse.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.binding_curse.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.binding_curse.page1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:minecraft:enchantable/equippable",
+      "title": "item.missingenchantments.guide.entry.vanilla.binding_curse.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.binding_curse.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.binding_curse.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.binding_curse.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.binding_curse.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.binding_curse.compat"
+    }
+  ]
+}

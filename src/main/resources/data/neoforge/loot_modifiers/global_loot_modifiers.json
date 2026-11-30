@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "entries": [
+    "missingenchantments:soulbound_wither",
+    "missingenchantments:soulbound_ender_dragon",
+    "missingenchantments:soulbound_ancient_city",
+    "missingenchantments:soulbound_end_city",
+    "missingenchantments:auto_reel_elder_guardian",
+    "missingenchantments:auto_reel_fishing"
+  ]
+}

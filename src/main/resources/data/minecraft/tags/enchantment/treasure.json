@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "missingenchantments:restoration",
+    "missingenchantments:lava_walker",
+    "missingenchantments:void_walker",
+    "missingenchantments:soulbound",
+    "missingenchantments:auto_reel",
+    "missingenchantments:pickpocket"
+  ]
+}

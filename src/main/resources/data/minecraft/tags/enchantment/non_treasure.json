@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "missingenchantments:experience_boost",
+    "missingenchantments:magnet",
+    "missingenchantments:lumberjack",
+    "missingenchantments:beheading",
+    "missingenchantments:potion_protection",
+    "missingenchantments:reflection",
+    "missingenchantments:wide_guard",
+    "missingenchantments:low_guard",
+    "missingenchantments:treasure_hunter",
+    "missingenchantments:death_ward",
+    "missingenchantments:fools_gold",
+    "missingenchantments:heartbound",
+    "missingenchantments:silent_step",
+    "missingenchantments:farmer"
+  ]
+}

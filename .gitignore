@@ -32,6 +32,10 @@ bin/
 ### Mac OS ###
 .DS_Store
 
+### AI scratch notes ###
+/ai/
+/docs/
+
 ### Minecraft Modding ###
 run/
 !**/src/**/run/

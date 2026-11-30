@@ -1,0 +1,20 @@
+{
+  "description": {
+    "translate": "enchantment.missingenchantments.beheading"
+  },
+  "supported_items": "#minecraft:enchantable/sharp_weapon",
+  "weight": 3,
+  "max_level": 3,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 8
+  },
+  "anvil_cost": 2,
+  "slots": [
+    "mainhand"
+  ]
+}

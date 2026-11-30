@@ -1,25 +1,25 @@
+# Missing Enchantments
 
-Installation information
-=======
+A Minecraft mod adding new enchantments that feel missing from the game, expanding the functionality of tools, weapons, armor, and equipment.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+This branch targets Minecraft 1.21.1 on NeoForge. The mod is in initial development.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## Building
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+Use JDK 21 and the included Gradle wrapper.
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+| Task | Linux and macOS | Windows PowerShell |
+| --- | --- | --- |
+| Build the mod | `./gradlew build` | `.\gradlew.bat build` |
+| Start the development client | `./gradlew runClient` | `.\gradlew.bat runClient` |
+| Start the development server | `./gradlew runServer` | `.\gradlew.bat runServer` |
+| Generate resources | `./gradlew runClientData` | `.\gradlew.bat runClientData` |
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+Build artifacts are written to `build/libs/`.
+
+## Project links
+
+- [Contributing](CONTRIBUTING.md)
+- [Support](SUPPORT.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [MIT License](LICENSE)

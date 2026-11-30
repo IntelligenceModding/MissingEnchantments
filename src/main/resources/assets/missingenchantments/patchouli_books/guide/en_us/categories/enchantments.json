@@ -1,0 +1,6 @@
+{
+  "name": "item.missingenchantments.guide.category.enchantments.name",
+  "description": "item.missingenchantments.guide.category.enchantments.description",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 0
+}

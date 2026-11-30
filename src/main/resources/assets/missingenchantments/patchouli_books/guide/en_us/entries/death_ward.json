@@ -1,0 +1,27 @@
+{
+  "name": "item.missingenchantments.guide.entry.death_ward.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:totem_of_undying",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "item.missingenchantments.guide.entry.death_ward.effects"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:totem_of_undying",
+      "title": "item.missingenchantments.guide.entry.death_ward.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.death_ward.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.death_ward.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.death_ward.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.death_ward.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.death_ward.compatibility"
+    }
+  ]
+}

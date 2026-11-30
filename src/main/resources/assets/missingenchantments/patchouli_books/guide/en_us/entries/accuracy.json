@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.accuracy.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.accuracy.name",
+      "text": "item.missingenchantments.guide.entry.accuracy.page1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:missingenchantments:accuracy_enchantable",
+      "title": "item.missingenchantments.guide.entry.accuracy.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.accuracy.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.accuracy.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.accuracy.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.accuracy.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.accuracy.page3"
+    }
+  ]
+}

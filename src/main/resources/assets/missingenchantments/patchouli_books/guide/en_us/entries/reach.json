@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.reach.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.reach.name",
+      "text": "item.missingenchantments.guide.entry.reach.page1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:missingenchantments:reach_enchantable",
+      "title": "item.missingenchantments.guide.entry.reach.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.reach.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.reach.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.reach.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.reach.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.reach.page3"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.silk_touch.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.silk_touch.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.silk_touch.page1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:minecraft:enchantable/mining_loot",
+      "title": "item.missingenchantments.guide.entry.vanilla.silk_touch.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.silk_touch.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.silk_touch.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.silk_touch.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.silk_touch.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.silk_touch.compat"
+    }
+  ]
+}

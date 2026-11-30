@@ -1,0 +1,8 @@
+{
+  "name": "item.missingenchantments.guide.name",
+  "landing_text": "item.missingenchantments.guide.landing_text",
+  "version": 1,
+  "creative_tab": "missingenchantments:missing_enchantments",
+  "use_resource_pack": true,
+  "i18n": true
+}

@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.fire_aspect.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.fire_aspect.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.fire_aspect.page1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:minecraft:enchantable/fire_aspect",
+      "title": "item.missingenchantments.guide.entry.vanilla.fire_aspect.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.fire_aspect.applies_to"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.fire_aspect.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.fire_aspect.obtaining"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.fire_aspect.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.fire_aspect.compat"
+    }
+  ]
+}
