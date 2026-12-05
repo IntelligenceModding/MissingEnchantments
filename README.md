@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Minecraft-1.21.11-3C8527?style=for-the-badge&logo=minecraft&logoColor=white" alt="Minecraft 1.21.11">
+  <img src="https://img.shields.io/badge/Minecraft-26.1.x-3C8527?style=for-the-badge&logo=minecraft&logoColor=white" alt="Minecraft 26.1.x">
   &nbsp;&nbsp;&nbsp;
   <img src="https://img.shields.io/badge/Loader-NeoForge-6C47FF?style=for-the-badge" alt="NeoForge">
 </p>
@@ -139,5 +139,5 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/IntelligenceModding/MissingEnchantments/blob/1.21.11-neoforge/LICENSE"><img src="https://img.shields.io/badge/License-MIT-830F26?style=for-the-badge&labelColor=A4011A&logo=bookstack&logoColor=white" alt="MIT License"></a>
+  <a href="https://github.com/IntelligenceModding/MissingEnchantments/blob/26.1.x-neoforge/LICENSE"><img src="https://img.shields.io/badge/License-MIT-830F26?style=for-the-badge&labelColor=A4011A&logo=bookstack&logoColor=white" alt="MIT License"></a>
 </p>

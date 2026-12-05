@@ -14,7 +14,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.common.loot.LootModifier;
 
 /**
  * Adds a Soulbound-enchanted book to the loot of whichever table a data-driven instance of this
@@ -22,15 +21,15 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  * chance from {@link Config}. Which loot tables actually get an instance is entirely data-driven,
  * so modpacks can add/remove targets without touching code.
  */
-public class SoulboundLootModifier extends LootModifier {
+public class SoulboundLootModifier extends ConditionalLootModifier {
     public static final MapCodec<SoulboundLootModifier> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance)
             .and(Category.CODEC.fieldOf("category").forGetter(modifier -> modifier.category))
             .apply(instance, SoulboundLootModifier::new));
 
     private final Category category;
 
-    public SoulboundLootModifier(LootItemCondition[] conditions, Category category) {
-        super(conditions);
+    public SoulboundLootModifier(LootItemCondition[] conditions, int priority, Category category) {
+        super(conditions, priority);
         this.category = category;
     }
 

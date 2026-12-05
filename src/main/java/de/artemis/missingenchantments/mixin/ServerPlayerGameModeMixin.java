@@ -23,7 +23,7 @@ public abstract class ServerPlayerGameModeMixin {
 
     @WrapMethod(method = "destroyBlock")
     private boolean missingenchantments$scopeBreakSounds(BlockPos pos, Operation<Boolean> original) {
-        return VeinMinerHandler.withBreakSounds(player, pos,
+        return VeinMinerHandler.breakWithEnchantments(player, pos,
                 () -> LumberjackHandler.fellTree(player, pos, () -> original.call(pos)));
     }
 

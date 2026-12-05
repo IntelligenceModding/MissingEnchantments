@@ -1,6 +1,5 @@
 package de.artemis.missingenchantments.event;
 
-import de.artemis.missingenchantments.MissingEnchantments;
 import de.artemis.missingenchantments.config.Config;
 import de.artemis.missingenchantments.registry.ModBlockTags;
 import de.artemis.missingenchantments.registry.ModEnchantments;
@@ -17,9 +16,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.BlockEvent;
 
 import javax.annotation.Nullable;
 import java.util.ArrayDeque;
@@ -37,7 +33,6 @@ import java.util.function.BooleanSupplier;
  * {@code destroyBlock}, so drops, XP, durability loss, and other enchantments (Fortune, Silk
  * Touch, this mod's Auto Smelt, etc.) all behave exactly as if each block were mined by hand.
  */
-@EventBusSubscriber(modid = MissingEnchantments.MOD_ID)
 public final class VeinMinerHandler {
 
     private static final List<BlockPos> NEIGHBOR_OFFSETS = createNeighborOffsets();
@@ -46,14 +41,22 @@ public final class VeinMinerHandler {
     private VeinMinerHandler() {
     }
 
-    public static boolean withBreakSounds(ServerPlayer player, BlockPos origin, BooleanSupplier destroyBlock) {
+    public static boolean breakWithEnchantments(ServerPlayer player, BlockPos origin, BooleanSupplier destroyBlock) {
         if (BREAK_SOUNDS.get() != null) {
             return destroyBlock.getAsBoolean();
         }
 
+        ServerLevel level = player.level();
+        BlockState state = level.getBlockState(origin);
+        ItemStack tool = player.getMainHandItem();
+        List<BlockPos> extra = findExtraBlocks(level, origin, state, player);
         BREAK_SOUNDS.set(new BreakSounds(player, origin));
         try {
-            return destroyBlock.getAsBoolean();
+            boolean destroyed = destroyBlock.getAsBoolean();
+            if (destroyed && !level.getBlockState(origin).is(state.getBlock()) && canStartChain(player, origin)) {
+                mineExtraBlocks(player, level, state, tool, extra);
+            }
+            return destroyed;
         } finally {
             BREAK_SOUNDS.remove();
         }
@@ -94,37 +97,26 @@ public final class VeinMinerHandler {
         return true;
     }
 
-    @SubscribeEvent
-    public static void onBreak(BlockEvent.BreakEvent event) {
-        BreakSounds sounds = BREAK_SOUNDS.get();
-        if (sounds == null || sounds.extra != null || sounds.chained) {
-            return;
-        }
-        if (!(event.getPlayer() instanceof ServerPlayer player) || !(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
-        if (!sounds.matches(level, player) || !event.getPos().equals(sounds.origin)) {
-            return;
-        }
-
-        List<BlockPos> extra = findExtraBlocks(level, event.getPos(), event.getState(), player);
+    private static void mineExtraBlocks(ServerPlayer player, ServerLevel level, BlockState state,
+            ItemStack tool, List<BlockPos> extra) {
         if (extra.isEmpty()) {
             return;
         }
 
+        BreakSounds sounds = BREAK_SOUNDS.get();
         sounds.chained = true;
         int costPerBlock = Config.VEIN_MINER_XP_COST_PER_BLOCK.get();
         int mined = 0;
 
         try {
             for (BlockPos pos : extra) {
-                if (player.getMainHandItem().isEmpty()) {
+                if (tool.isEmpty() || player.getMainHandItem() != tool) {
                     break;
                 }
                 sounds.extra = pos;
-                if (level.getBlockState(pos).is(event.getState().getBlock())
+                if (level.getBlockState(pos).is(state.getBlock())
                         && player.gameMode.destroyBlock(pos)
-                        && !level.getBlockState(pos).is(event.getState().getBlock())) {
+                        && !level.getBlockState(pos).is(state.getBlock())) {
                     mined++;
                 }
             }

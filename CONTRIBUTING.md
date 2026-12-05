@@ -14,11 +14,11 @@ For general help, see [SUPPORT.md](SUPPORT.md). Participants are expected to fol
 
 ## Development Setup
 
-This branch targets **Minecraft 1.21.11 with NeoForge**, and requires **JDK 21**. Use the included Gradle wrapper; a separate Gradle installation is unnecessary. Configure your IDE's Gradle JVM to use JDK 21.
+This branch targets **Minecraft 26.1, 26.1.1, and 26.1.2 with NeoForge** and requires **JDK 25**. Use the included Gradle wrapper and configure your IDE's Gradle JVM to use JDK 25.
 
-The Gradle development build uses NeoForge 21.11.48 and resolves the matching ArtemisCore release from Curse Maven. The supported NeoForge version range is `[21.11.0-beta,21.12)`. Development runs use `run/1.21.11`.
+Gradle defaults to Minecraft 26.1.2. Pass `-Pminecraft_version=26.1` or `-Pminecraft_version=26.1.1` to develop against either earlier release. All targets produce the same `-neoforge-mc26.1.x.jar` filename and resolve the combined ArtemisCore release from Curse Maven. The supported NeoForge range is `[26.1.0.1-beta,26.2)`. Each development run uses `run/<minecraft_version>/<run_name>`. Use `-Pneo_version=<version>` to test another NeoForge build for the selected Minecraft release.
 
-Fork and clone the repository, start from the branch matching the intended Minecraft version and loader, and create a working branch. The current gameplay branch is `1.21.11-neoforge`; the `assets` branch holds repository graphics rather than gameplay source.
+Fork and clone the repository, start from the branch matching the intended Minecraft version and loader, and create a working branch. The current gameplay branch is `26.1.x-neoforge`; the `assets` branch holds repository graphics rather than gameplay source.
 
 ## Building and Running
 
@@ -26,14 +26,14 @@ On Linux or macOS:
 
 ```sh
 chmod +x gradlew
-./gradlew runClientData
+./gradlew runData
 ./gradlew build
 ```
 
 On Windows:
 
 ```powershell
-.\gradlew.bat runClientData
+.\gradlew.bat runData
 .\gradlew.bat build
 ```
 
@@ -50,6 +50,8 @@ Use `runClient` or `runServer` with the wrapper for development launches. Artemi
 - `src/generated/resources/` is the output directory for data generation. Do not commit the generator's `.cache/` directory.
 
 When adding or changing an enchantment, update its Enchantments Guide entry and translation keys alongside the enchantment definition.
+
+Keep the loot modifier definitions and the legacy index in sync. Older NeoForge builds read the index's `entries` list. Newer builds discover the definitions directly and skip the index through its resource condition.
 
 ## Pull Requests
 

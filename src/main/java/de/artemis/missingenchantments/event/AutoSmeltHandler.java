@@ -87,7 +87,7 @@ public final class AutoSmeltHandler {
         SingleRecipeInput input = new SingleRecipeInput(stack);
         return level.recipeAccess()
                 .getRecipeFor(RecipeType.SMELTING, input, level)
-                .map(recipe -> recipe.value().assemble(input, level.registryAccess()))
+                .map(recipe -> recipe.value().assemble(input))
                 .filter(result -> !result.isEmpty())
                 .map(result -> result.copyWithCount(stack.getCount() * result.getCount()))
                 .orElse(null);

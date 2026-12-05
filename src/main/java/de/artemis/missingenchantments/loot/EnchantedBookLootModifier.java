@@ -12,9 +12,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.neoforged.neoforge.common.loot.LootModifier;
 
-public final class EnchantedBookLootModifier extends LootModifier {
+public final class EnchantedBookLootModifier extends ConditionalLootModifier {
     public static final MapCodec<EnchantedBookLootModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             codecStart(instance).and(instance.group(
                     ResourceKey.codec(Registries.ENCHANTMENT).fieldOf("enchantment").forGetter(modifier -> modifier.enchantment),
@@ -24,9 +23,9 @@ public final class EnchantedBookLootModifier extends LootModifier {
     private final ResourceKey<Enchantment> enchantment;
     private final boolean replaceFirst;
 
-    private EnchantedBookLootModifier(LootItemCondition[] conditions, ResourceKey<Enchantment> enchantment,
+    private EnchantedBookLootModifier(LootItemCondition[] conditions, int priority, ResourceKey<Enchantment> enchantment,
             boolean replaceFirst) {
-        super(conditions);
+        super(conditions, priority);
         this.enchantment = enchantment;
         this.replaceFirst = replaceFirst;
     }

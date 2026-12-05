@@ -73,7 +73,7 @@ public final class NaturalTrees {
             if (server.getTickCount() < entry.getValue()) {
                 return false;
             }
-            if (level.getChunkSource().getChunkNow(chunk.getPos().x, chunk.getPos().z) == chunk) {
+            if (level.getChunkSource().getChunkNow(chunk.getPos().x(), chunk.getPos().z()) == chunk) {
                 chunk.syncData(ModAttachments.NATURAL_TREES.get());
             }
             return true;

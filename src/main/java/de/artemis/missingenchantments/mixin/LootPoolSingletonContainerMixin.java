@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import de.artemis.missingenchantments.registry.ModEnchantments;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -28,14 +29,14 @@ public abstract class LootPoolSingletonContainerMixin {
         if (!BuiltInLootTables.FISHING_JUNK.equals(table) && !BuiltInLootTables.FISHING_TREASURE.equals(table)) {
             return original.call(context, consumer);
         }
-        ItemStack rod = context.getOptionalParameter(LootContextParams.TOOL);
-        if (rod == null || rod.isEmpty()) {
+        ItemInstance rod = context.getOptionalParameter(LootContextParams.TOOL);
+        if (rod == null || rod.count() <= 0) {
             return original.call(context, consumer);
         }
         var enchantment = context.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(ModEnchantments.TREASURE_HUNTER);
         int level = Math.min(rod.getEnchantmentLevel(enchantment), enchantment.value().getMaxLevel());
-        if (level <= 0 || !enchantment.value().isSupportedItem(rod)) {
+        if (level <= 0 || !rod.is(enchantment.value().definition().supportedItems())) {
             return original.call(context, consumer);
         }
 

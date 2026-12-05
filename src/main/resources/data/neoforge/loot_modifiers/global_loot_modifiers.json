@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": { "type": "neoforge:mod_loaded", "modid": "missingenchantments" }
+    }
+  ],
   "replace": false,
   "entries": [
     "missingenchantments:soulbound_wither",
