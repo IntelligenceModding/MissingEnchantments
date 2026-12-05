@@ -4,11 +4,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import de.artemis.missingenchantments.registry.ModEnchantments;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.ItemAbilities;
+import net.minecraft.core.component.DataComponents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,14 +20,14 @@ public abstract class ItemInHandRendererMixin {
             target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V", shift = At.Shift.AFTER))
     private void missingenchantments$lowerRaisedShield(AbstractClientPlayer player, float partialTicks,
             float pitch, InteractionHand hand, float swingProgress, ItemStack stack, float equippedProgress,
-            PoseStack poseStack, MultiBufferSource buffer, int combinedLight, CallbackInfo ci) {
+            PoseStack poseStack, SubmitNodeCollector buffer, int combinedLight, CallbackInfo ci) {
         if (!player.isUsingItem() || player.getUsedItemHand() != hand
-                || !stack.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
+                || !stack.has(DataComponents.BLOCKS_ATTACKS)) {
             return;
         }
 
-        var enchantment = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolder(ModEnchantments.LOW_GUARD).orElse(null);
+        var enchantment = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .get(ModEnchantments.LOW_GUARD).orElse(null);
         if (enchantment == null || !enchantment.value().isSupportedItem(stack)) {
             return;
         }

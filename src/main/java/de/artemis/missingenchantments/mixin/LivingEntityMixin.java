@@ -3,14 +3,17 @@ package de.artemis.missingenchantments.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import de.artemis.missingenchantments.config.Config;
 import de.artemis.missingenchantments.event.MagnetHandler;
 import de.artemis.missingenchantments.event.PotionProtection;
 import de.artemis.missingenchantments.event.SilentStep;
 import de.artemis.missingenchantments.event.WideGuard;
 import de.artemis.missingenchantments.registry.ModEnchantments;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -20,6 +23,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.BlocksAttacks;
+import net.minecraft.world.item.component.DeathProtection;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,41 +44,55 @@ public abstract class LivingEntityMixin {
     @Nullable
     private ServerPlayer missingenchantments$magnetKiller;
 
-    @ModifyVariable(method = "checkTotemDeathProtection", at = @At(value = "LOAD", ordinal = 0), index = 2)
-    private ItemStack missingenchantments$tryInventoryTotem(@Nullable ItemStack usedTotem,
-            @Local(argsOnly = true) DamageSource source) {
-        if (usedTotem != null || !Config.DEATH_WARD_ENABLED.get() || !((Object) this instanceof ServerPlayer player)) {
-            return usedTotem;
+    @WrapMethod(method = "checkTotemDeathProtection")
+    private boolean missingenchantments$tryInventoryTotem(DamageSource source, Operation<Boolean> original) {
+        if (original.call(source)) {
+            return true;
+        }
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !Config.DEATH_WARD_ENABLED.get()
+                || !((Object) this instanceof ServerPlayer player)) {
+            return false;
         }
 
-        var enchantment = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.DEATH_WARD);
+        var enchantment = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.DEATH_WARD);
         var inventory = player.getInventory();
-        for (int slot = 0; slot < inventory.items.size(); slot++) {
-            if (slot == inventory.selected) {
+        for (int slot = 0; slot < inventory.getNonEquipmentItems().size(); slot++) {
+            if (slot == inventory.getSelectedSlot()) {
                 continue;
             }
             ItemStack stack = inventory.getItem(slot);
-            if (!stack.is(Items.TOTEM_OF_UNDYING) || stack.getEnchantmentLevel(enchantment) <= 0) {
+            DeathProtection protection = stack.get(DataComponents.DEATH_PROTECTION);
+            if (protection == null || !stack.is(Items.TOTEM_OF_UNDYING) || stack.getEnchantmentLevel(enchantment) <= 0) {
                 continue;
             }
             // NeoForge's totem hook requires a hand, so supply a fallback and the actual inventory stack.
             if (CommonHooks.onLivingUseTotem(player, source, stack, InteractionHand.MAIN_HAND)
-                    && inventory.getItem(slot) == stack && stack.is(Items.TOTEM_OF_UNDYING)) {
-                return inventory.removeItem(slot, 1);
+                    && inventory.getItem(slot) == stack && !stack.isEmpty()) {
+                ItemStack usedTotem = inventory.removeItem(slot, 1);
+                player.awardStat(Stats.ITEM_USED.get(usedTotem.getItem()));
+                CriteriaTriggers.USED_TOTEM.trigger(player, usedTotem);
+                usedTotem.causeUseVibration(player, GameEvent.ITEM_INTERACT_FINISH);
+                player.setHealth(1.0F);
+                protection.applyEffects(usedTotem, player);
+                player.level().broadcastEntityEvent(player, (byte) 35);
+                return true;
             }
         }
-        return null;
+        return false;
     }
 
-    @WrapOperation(method = "isDamageSourceBlocked", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/phys/Vec3;dot(Lnet/minecraft/world/phys/Vec3;)D"))
-    private double missingenchantments$widenShieldAngle(Vec3 towardsDefender, Vec3 facing, Operation<Double> original) {
-        double vanilla = original.call(towardsDefender, facing);
-        if (vanilla >= 0 && WideGuard.coversOutsideVanillaArc((LivingEntity) (Object) this, towardsDefender.scale(-1))) {
-            return -1;
+    @WrapOperation(method = "applyItemBlocking", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)F"))
+    private float missingenchantments$widenShieldAngle(BlocksAttacks blocking, DamageSource source, float damage,
+            double angle, Operation<Float> original) {
+        LivingEntity defender = (LivingEntity) (Object) this;
+        Vec3 sourcePos = source.getSourcePosition();
+        if (angle >= Math.PI / 2 && sourcePos != null
+                && WideGuard.coversOutsideVanillaArc(defender, sourcePos.subtract(defender.position()))) {
+            angle = 0;
         }
-        return vanilla;
+        return original.call(blocking, source, damage, angle);
     }
 
     @ModifyVariable(method = {

@@ -73,8 +73,8 @@ public final class PotionProtection {
                 || !Config.POTION_PROTECTION_ENABLED.get()) {
             return 0;
         }
-        var enchantment = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.POTION_PROTECTION);
+        var enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.POTION_PROTECTION);
         int total = 0;
         for (ItemStack armor : enchantment.value().getSlotItems(entity).values()) {
             total += Math.min(armor.getEnchantmentLevel(enchantment), enchantment.value().getMaxLevel());

@@ -29,6 +29,7 @@
     "TreeFeatureMixin"
   ],
   "client": [
+    "AnvilScreenMixin",
     "ItemInHandRendererMixin"
   ],
   "injectors": {

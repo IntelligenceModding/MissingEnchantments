@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -96,16 +97,16 @@ public class MoltenCrustBlock extends Block {
 
     private void melt(Level level, BlockPos pos) {
         level.setBlockAndUpdate(pos, Blocks.LAVA.defaultBlockState());
-        level.neighborChanged(pos, Blocks.LAVA, pos);
+        level.neighborChanged(pos, Blocks.LAVA, null);
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation, boolean isMoving) {
         if (block.defaultBlockState().is(this) && this.fewerNeighboursThan(level, pos, NEIGHBORS_TO_MELT)) {
             this.melt(level, pos);
         }
 
-        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+        super.neighborChanged(state, level, pos, block, orientation, isMoving);
     }
 
     private boolean fewerNeighboursThan(BlockGetter level, BlockPos pos, int neighborsRequired) {
@@ -128,7 +129,7 @@ public class MoltenCrustBlock extends Block {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return ItemStack.EMPTY;
     }
 }

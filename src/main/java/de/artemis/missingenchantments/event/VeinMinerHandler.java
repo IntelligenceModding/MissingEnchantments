@@ -142,8 +142,8 @@ public final class VeinMinerHandler {
         }
 
         Holder<Enchantment> veinMiner = level.registryAccess()
-                .registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.VEIN_MINER);
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.VEIN_MINER);
         int enchantLevel = tool.getEnchantmentLevel(veinMiner);
         if (enchantLevel <= 0) {
             return List.of();
@@ -259,7 +259,7 @@ public final class VeinMinerHandler {
         }
 
         private boolean matches(ServerLevel level, @Nullable Entity breaker) {
-            return breaker == player && level == player.serverLevel();
+            return breaker == player && level == player.level();
         }
     }
 }

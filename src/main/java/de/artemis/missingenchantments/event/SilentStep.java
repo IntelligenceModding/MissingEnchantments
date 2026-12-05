@@ -31,8 +31,8 @@ public final class SilentStep {
                 || !Config.SILENT_STEP_ENABLED.get()) {
             return 0;
         }
-        var enchantment = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.SILENT_STEP);
+        var enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.SILENT_STEP);
         int total = 0;
         for (ItemStack boots : enchantment.value().getSlotItems(entity).values()) {
             total = Math.max(total, boots.getEnchantmentLevel(enchantment));

@@ -1,5 +1,6 @@
 package de.artemis.missingenchantments.registry;
 
+import com.mojang.serialization.MapCodec;
 import de.artemis.missingenchantments.MissingEnchantments;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -16,7 +17,8 @@ public final class ModAttachments {
 
     public static final Supplier<AttachmentType<CompoundTag>> NATURAL_TREES = TYPES.register("natural_trees",
             () -> AttachmentType.builder(() -> new CompoundTag())
-                    .serialize(CompoundTag.CODEC, tag -> !tag.isEmpty())
+                    // Keep the existing position-to-UUID map directly under the attachment key.
+                    .serialize(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag -> !tag.isEmpty())
                     .sync(ByteBufCodecs.COMPOUND_TAG)
                     .build());
 

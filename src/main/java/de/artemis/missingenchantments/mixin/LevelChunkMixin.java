@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LevelChunk.class)
 public abstract class LevelChunkMixin {
     @Inject(method = "setBlockState", at = @At("RETURN"))
-    private void missingenchantments$forgetReplacedTreeBlock(BlockPos pos, BlockState state, boolean moving,
+    private void missingenchantments$forgetReplacedTreeBlock(BlockPos pos, BlockState state, int flags,
             CallbackInfoReturnable<BlockState> cir) {
         BlockState previous = cir.getReturnValue();
         if (previous != null && previous.getBlock() != state.getBlock() && NaturalTrees.isTreeBlock(previous)) {

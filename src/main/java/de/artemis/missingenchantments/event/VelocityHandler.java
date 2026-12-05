@@ -6,7 +6,7 @@ import de.artemis.missingenchantments.registry.ModEnchantments;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,7 +31,7 @@ public final class VelocityHandler {
             return;
         }
         if (event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level)
-                || !(event.getEntity() instanceof AbstractArrow arrow) || arrow.getPersistentData().getBoolean(APPLIED)) {
+                || !(event.getEntity() instanceof AbstractArrow arrow) || arrow.getPersistentData().getBooleanOr(APPLIED, false)) {
             return;
         }
 
@@ -41,8 +41,8 @@ public final class VelocityHandler {
         }
 
         Holder<Enchantment> velocity = level.registryAccess()
-                .registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.VELOCITY);
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.VELOCITY);
         int enchantLevel = weapon.getEnchantmentLevel(velocity);
         if (enchantLevel <= 0) {
             return;

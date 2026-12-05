@@ -22,7 +22,7 @@
     "minecraft:attributes": [
       {
         "id": "missingenchantments:reach/block_interaction_range",
-        "attribute": "minecraft:player.block_interaction_range",
+        "attribute": "minecraft:block_interaction_range",
         "amount": {
           "type": "minecraft:linear",
           "base": 0.5,
@@ -32,7 +32,7 @@
       },
       {
         "id": "missingenchantments:reach/entity_interaction_range",
-        "attribute": "minecraft:player.entity_interaction_range",
+        "attribute": "minecraft:entity_interaction_range",
         "amount": {
           "type": "minecraft:linear",
           "base": 0.5,

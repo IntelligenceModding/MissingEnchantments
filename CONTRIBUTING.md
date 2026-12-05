@@ -14,9 +14,11 @@ For general help, see [SUPPORT.md](SUPPORT.md). Participants are expected to fol
 
 ## Development Setup
 
-This branch targets **Minecraft 1.21.1 with NeoForge**, and requires **JDK 21**. Use the included Gradle wrapper; a separate Gradle installation is unnecessary. Configure your IDE's Gradle JVM to use JDK 21.
+This branch targets **Minecraft 1.21.11 with NeoForge**, and requires **JDK 21**. Use the included Gradle wrapper; a separate Gradle installation is unnecessary. Configure your IDE's Gradle JVM to use JDK 21.
 
-Fork and clone the repository, start from the branch matching the intended Minecraft version and loader, and create a working branch. The current gameplay branch is `1.21.1-neoforge`; the `assets` branch holds repository graphics rather than gameplay source.
+The Gradle development build uses NeoForge 21.11.48 and resolves the matching ArtemisCore release from Curse Maven. The supported NeoForge version range is `[21.11.0-beta,21.12)`. Development runs use `run/1.21.11`.
+
+Fork and clone the repository, start from the branch matching the intended Minecraft version and loader, and create a working branch. The current gameplay branch is `1.21.11-neoforge`; the `assets` branch holds repository graphics rather than gameplay source.
 
 ## Building and Running
 

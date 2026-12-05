@@ -61,8 +61,8 @@ public final class FarmerHandler {
     }
 
     private static boolean hasFarmer(ServerPlayer player, ItemStack hoe) {
-        var enchantment = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.FARMER);
+        var enchantment = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.FARMER);
         return hoe.getEnchantmentLevel(enchantment) > 0;
     }
 }

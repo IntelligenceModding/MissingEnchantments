@@ -3,6 +3,7 @@ package de.artemis.missingenchantments.world;
 import de.artemis.missingenchantments.MissingEnchantments;
 import de.artemis.missingenchantments.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -35,12 +36,12 @@ public final class NaturalTrees {
     public static UUID get(ChunkAccess chunk, BlockPos pos) {
         CompoundTag trees = chunk.getExistingDataOrNull(ModAttachments.NATURAL_TREES);
         String key = Long.toString(pos.asLong());
-        return trees != null && trees.hasUUID(key) ? trees.getUUID(key) : null;
+        return trees == null ? null : trees.read(key, UUIDUtil.CODEC).orElse(null);
     }
 
     public static void record(ChunkAccess chunk, BlockPos pos, UUID tree) {
-        chunk.getData(ModAttachments.NATURAL_TREES).putUUID(Long.toString(pos.asLong()), tree);
-        chunk.setUnsaved(true);
+        chunk.getData(ModAttachments.NATURAL_TREES).store(Long.toString(pos.asLong()), UUIDUtil.CODEC, tree);
+        chunk.markUnsaved();
         scheduleSync(chunk);
     }
 

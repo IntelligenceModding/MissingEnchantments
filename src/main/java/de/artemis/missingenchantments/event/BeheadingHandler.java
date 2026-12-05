@@ -12,7 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -39,7 +39,7 @@ public final class BeheadingHandler {
         Item head = HEADS.get(victim.getType());
         if (head == null || !(victim.level() instanceof ServerLevel level)
                 || !(event.getSource().getEntity() instanceof ServerPlayer)
-                || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)
+                || !level.getGameRules().get(GameRules.MOB_DROPS)
                 || !Config.SPEC.isLoaded() || !Config.BEHEADING_ENABLED.get()) {
             return;
         }
@@ -48,15 +48,15 @@ public final class BeheadingHandler {
         if (weapon == null || weapon.isEmpty()) {
             return;
         }
-        var enchantments = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
-        var beheading = enchantments.getHolderOrThrow(ModEnchantments.BEHEADING);
+        var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var beheading = enchantments.getOrThrow(ModEnchantments.BEHEADING);
         int rank = weapon.getEnchantmentLevel(beheading);
         if (rank <= 0 || !beheading.value().isSupportedItem(weapon)
                 || event.getDrops().stream().anyMatch(drop -> drop.getItem().is(head))) {
             return;
         }
 
-        int looting = weapon.getEnchantmentLevel(enchantments.getHolderOrThrow(Enchantments.LOOTING));
+        int looting = weapon.getEnchantmentLevel(enchantments.getOrThrow(Enchantments.LOOTING));
         int chancePercent = 6 * Math.min(rank, beheading.value().getMaxLevel())
                 + 2 * Math.min(looting, 3);
         if (victim.getRandom().nextInt(100) < chancePercent) {

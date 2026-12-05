@@ -41,13 +41,14 @@ public final class HeartboundHandler {
             return;
         }
 
-        var enchantment = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.HEARTBOUND);
+        var enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.HEARTBOUND);
         if (stack.getEnchantmentLevel(enchantment) <= 0) {
             return;
         }
 
-        UUID owner = ((ItemEntityAccessor) item).missingenchantments$getThrower();
+        var thrower = ((ItemEntityAccessor) item).missingenchantments$getThrower();
+        UUID owner = thrower == null ? null : thrower.getUUID();
         if (owner == null || item.getAge() < Config.HEARTBOUND_RETURN_DELAY_TICKS.get()) {
             return;
         }

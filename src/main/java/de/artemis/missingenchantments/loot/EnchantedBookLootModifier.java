@@ -36,7 +36,7 @@ public final class EnchantedBookLootModifier extends LootModifier {
         if (replaceFirst && loot.isEmpty()) {
             return loot;
         }
-        context.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(enchantment).ifPresent(holder -> {
+        context.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(enchantment).ifPresent(holder -> {
             ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
             book.enchant(holder, 1);
             if (replaceFirst) {

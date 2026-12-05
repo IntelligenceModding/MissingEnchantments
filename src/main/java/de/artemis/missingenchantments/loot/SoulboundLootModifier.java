@@ -45,7 +45,7 @@ public class SoulboundLootModifier extends LootModifier {
             return generatedLoot;
         }
 
-        context.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(ModEnchantments.SOULBOUND).ifPresent(soulbound -> {
+        context.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(ModEnchantments.SOULBOUND).ifPresent(soulbound -> {
             ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
             book.enchant(soulbound, 1);
             generatedLoot.add(book);

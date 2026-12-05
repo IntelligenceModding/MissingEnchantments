@@ -52,15 +52,18 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
-        data {
-            data()
-            programArguments.addAll '--mod', project.mod_id,
-                    '--all',
-                    '--output', file('src/generated/resources').getAbsolutePath(),
-                    '--existing', file('src/main/resources').getAbsolutePath()
+        ['clientData', 'serverData'].each { runType ->
+            register(runType) {
+                type = runType
+                programArguments.addAll '--mod', project.mod_id,
+                        '--all',
+                        '--output', file('src/generated/resources').getAbsolutePath(),
+                        '--existing', file('src/main/resources').getAbsolutePath()
+            }
         }
 
         configureEach {
+            gameDirectory.set(layout.projectDirectory.dir("run/${minecraft_version}"))
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
         }
@@ -117,8 +120,8 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-tasks.register('runClientData') {
-    dependsOn tasks.named('runData')
+tasks.register('runData') {
+    dependsOn 'runClientData', 'runServerData'
 }
 
 publishing {

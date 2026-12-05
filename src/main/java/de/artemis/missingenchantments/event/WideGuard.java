@@ -42,8 +42,8 @@ public final class WideGuard {
         if (!Config.SPEC.isLoaded() || !Config.WIDE_GUARD_ENABLED.get()) {
             return 0;
         }
-        var enchantment = defender.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.WIDE_GUARD);
+        var enchantment = defender.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.WIDE_GUARD);
         var shield = defender.getUseItem();
         return enchantment.value().isSupportedItem(shield) ? shield.getEnchantmentLevel(enchantment) : 0;
     }

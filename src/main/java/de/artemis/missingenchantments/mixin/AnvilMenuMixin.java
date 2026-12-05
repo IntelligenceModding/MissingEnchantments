@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AnvilMenu.class)
 public abstract class AnvilMenuMixin {
 
-    @ModifyConstant(method = "createResult", constant = @Constant(intValue = 40))
+    @ModifyConstant(method = "createResultInternal", constant = {@Constant(intValue = 40, ordinal = 1), @Constant(intValue = 40, ordinal = 2)})
     private int missingenchantments$removeCostCap(int original) {
         return Config.ANVIL_IGNORE_COST_CAP.get() ? Integer.MAX_VALUE : original;
     }

@@ -34,7 +34,7 @@ public final class LumberjackHandler {
     }
 
     public static boolean fellTree(ServerPlayer player, BlockPos origin, BooleanSupplier destroyBlock) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         BlockState before = level.getBlockState(origin);
         if (!VeinMinerHandler.canStartChain(player, origin) || !NaturalTrees.isTreeBlock(before)) {
             return destroyBlock.getAsBoolean();
@@ -172,8 +172,8 @@ public final class LumberjackHandler {
                 || !axe.canPerformAction(ItemAbilities.AXE_STRIP)) {
             return 0;
         }
-        var enchantment = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.LUMBERJACK);
+        var enchantment = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.LUMBERJACK);
         return switch (axe.getEnchantmentLevel(enchantment)) {
             case 0 -> 0;
             case 1 -> 16;

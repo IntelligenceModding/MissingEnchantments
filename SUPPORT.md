@@ -6,7 +6,7 @@
 
 ## Installation and Gameplay Help
 
-This gameplay branch targets Minecraft 1.21.1 with NeoForge. ArtemisCore is required on both the client and the server. Check the [README](README.md) for the full list of enchantments, and the in-game Enchantments Guide for how each one works, what it applies to, and how to obtain it.
+This gameplay branch targets Minecraft 1.21.11 with NeoForge. Install [ArtemisCore for NeoForge 1.21.11](https://www.curseforge.com/minecraft/mc-mods/artemis-core/files/10033950) on both the client and the server. Check the [README](README.md) for the full list of enchantments, and the in-game Enchantments Guide for how each one works, what it applies to, and how to obtain it.
 
 For installation questions, modpack setup, gameplay questions, and help determining whether something is a bug, join the [Intelligence Modding Discord](https://discord.intelligence-modding.de/).
 

@@ -56,13 +56,13 @@ public abstract class FishingHookMixin implements FishingCast {
             return;
         }
 
-        var enchantment = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.AUTO_REEL);
+        var enchantment = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.AUTO_REEL);
         if (rod.getEnchantmentLevel(enchantment) <= 0) {
             return;
         }
         missingenchantments$attemptedReel = true;
-        if (player.gameMode.useItem(player, player.serverLevel(), rod, missingenchantments$castHand).consumesAction()
+        if (player.gameMode.useItem(player, player.level(), rod, missingenchantments$castHand).consumesAction()
                 && hook.isRemoved()) {
             player.swing(missingenchantments$castHand, true);
         }
@@ -75,8 +75,8 @@ public abstract class FishingHookMixin implements FishingCast {
         if (!(((FishingHook) (Object) this).level() instanceof ServerLevel level)) {
             return experience;
         }
-        var enchantment = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.EXPERIENCE_BOOST);
+        var enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.EXPERIENCE_BOOST);
         int enchantmentLevel = rod.getEnchantmentLevel(enchantment);
         if (enchantmentLevel <= 0) {
             return experience;
@@ -98,8 +98,8 @@ public abstract class FishingHookMixin implements FishingCast {
             return;
         }
 
-        var enchantment = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.PICKPOCKET);
+        var enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.PICKPOCKET);
         if (rod.getEnchantmentLevel(enchantment) <= 0) {
             return;
         }

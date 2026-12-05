@@ -49,7 +49,7 @@ public final class RestorationHandler {
             return false;
         }
 
-        distributeRepair(player.serverLevel(), damaged, value);
+        distributeRepair(player.level(), damaged, value);
         return true;
     }
 
@@ -81,7 +81,7 @@ public final class RestorationHandler {
             return;
         }
 
-        int consumed = repairStack(serverPlayer.serverLevel(), stack, available);
+        int consumed = repairStack(serverPlayer.level(), stack, available);
         if (consumed > 0) {
             takeExperiencePoints(serverPlayer, consumed);
             LAST_MANUAL_REPAIR_TICK.put(serverPlayer, serverPlayer.tickCount);
@@ -106,7 +106,7 @@ public final class RestorationHandler {
     }
 
     private static Holder<Enchantment> holder(ServerPlayer player) {
-        return player.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(ModEnchantments.RESTORATION);
+        return player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ModEnchantments.RESTORATION);
     }
 
     private static List<ItemStack> collectDamaged(ServerPlayer player, Holder<Enchantment> restoration) {

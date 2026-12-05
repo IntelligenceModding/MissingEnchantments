@@ -21,19 +21,19 @@ public abstract class LootPoolSingletonContainerMixin {
     private boolean missingenchantments$boostNonFishCatches(LootContext context, Consumer<LootPoolEntry> consumer,
             Operation<Boolean> original) {
         if (!(this instanceof NestedLootTableAccessor nested)
-                || !(context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof FishingHook)) {
+                || !(context.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof FishingHook)) {
             return original.call(context, consumer);
         }
         var table = nested.missingenchantments$getContents().left().orElse(null);
         if (!BuiltInLootTables.FISHING_JUNK.equals(table) && !BuiltInLootTables.FISHING_TREASURE.equals(table)) {
             return original.call(context, consumer);
         }
-        ItemStack rod = context.getParamOrNull(LootContextParams.TOOL);
+        ItemStack rod = context.getOptionalParameter(LootContextParams.TOOL);
         if (rod == null || rod.isEmpty()) {
             return original.call(context, consumer);
         }
-        var enchantment = context.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.TREASURE_HUNTER);
+        var enchantment = context.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.TREASURE_HUNTER);
         int level = Math.min(rod.getEnchantmentLevel(enchantment), enchantment.value().getMaxLevel());
         if (level <= 0 || !enchantment.value().isSupportedItem(rod)) {
             return original.call(context, consumer);

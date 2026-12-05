@@ -55,10 +55,10 @@ public final class VoidWalkerHandler {
             return;
         }
 
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         Holder<Enchantment> voidWalker = level.registryAccess()
-                .registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.VOID_WALKER);
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.VOID_WALKER);
         int enchantLevel = boots.getEnchantmentLevel(voidWalker);
         if (enchantLevel <= 0) {
             return;
@@ -94,7 +94,7 @@ public final class VoidWalkerHandler {
 
     private static boolean isActualVoid(ServerLevel level, BlockPos start) {
         int limit = Math.max(1, Config.VOID_WALKER_SCAN_DEPTH.get());
-        int minY = Math.max(level.getMinBuildHeight(), start.getY() - limit);
+        int minY = Math.max(level.getMinY(), start.getY() - limit);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(start.getX(), start.getY(), start.getZ());
 
         for (int y = start.getY(); y >= minY; y--) {

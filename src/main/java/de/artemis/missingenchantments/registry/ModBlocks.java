@@ -3,7 +3,6 @@ package de.artemis.missingenchantments.registry;
 import de.artemis.missingenchantments.MissingEnchantments;
 import de.artemis.missingenchantments.block.MoltenCrustBlock;
 import de.artemis.missingenchantments.block.VoidPlankBlock;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -13,18 +12,18 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModBlocks {
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, MissingEnchantments.MOD_ID);
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MissingEnchantments.MOD_ID);
 
-    public static final DeferredHolder<Block, MoltenCrustBlock> MOLTEN_CRUST = BLOCKS.register("molten_crust",
-            () -> new MoltenCrustBlock(BlockBehaviour.Properties.of()
+    public static final DeferredHolder<Block, MoltenCrustBlock> MOLTEN_CRUST = BLOCKS.registerBlock("molten_crust",
+            MoltenCrustBlock::new, () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.NETHER)
                     .sound(SoundType.BASALT)
                     .strength(0.5F)
                     .lightLevel(state -> 3)
-                    .noLootTable()));
+                    .noLootTable());
 
-    public static final DeferredHolder<Block, VoidPlankBlock> VOID_PLANK = BLOCKS.register("void_plank",
-            () -> new VoidPlankBlock(BlockBehaviour.Properties.of()
+    public static final DeferredHolder<Block, VoidPlankBlock> VOID_PLANK = BLOCKS.registerBlock("void_plank",
+            VoidPlankBlock::new, () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BLACK)
                     .sound(SoundType.GLASS)
                     .strength(0.3F)
@@ -34,7 +33,7 @@ public final class ModBlocks {
                     .isSuffocating((state, getter, pos) -> false)
                     .isViewBlocking((state, getter, pos) -> false)
                     .replaceable()
-                    .noLootTable()));
+                    .noLootTable());
 
     private ModBlocks() {
     }

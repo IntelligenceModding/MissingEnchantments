@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.lunge.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.lunge.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.lunge.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:iron_spear",
+      "title": "item.missingenchantments.guide.entry.vanilla.lunge.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.lunge.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.lunge.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.lunge.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.lunge.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.lunge.compat"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ package de.artemis.missingenchantments.event;
 import de.artemis.missingenchantments.MissingEnchantments;
 import de.artemis.missingenchantments.config.Config;
 import de.artemis.missingenchantments.registry.ModEnchantments;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -56,7 +57,7 @@ public final class MagnetHandler {
         // Projectile attribution uses the firing weapon even if the shooter switches items.
         if (hasMagnet(player, source.getWeaponItem())
                 || (source.getDirectEntity() instanceof FireworkRocketEntity firework
-                        && firework.getPersistentData().getBoolean(MAGNET_FIREWORK))) {
+                        && firework.getPersistentData().getBooleanOr(MAGNET_FIREWORK, false))) {
             return player;
         }
         return null;
@@ -72,8 +73,8 @@ public final class MagnetHandler {
         if (tool == null || tool.isEmpty() || !isEnabled()) {
             return false;
         }
-        var magnet = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.MAGNET);
+        var magnet = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.MAGNET);
         return tool.getEnchantmentLevel(magnet) > 0;
     }
 
@@ -86,11 +87,11 @@ public final class MagnetHandler {
         for (ItemEntity item : drops) {
             CompoundTag data = item.getPersistentData();
             UUID pickupTarget = item.getTarget();
-            if (data.hasUUID(OWNER) || (pickupTarget != null && !pickupTarget.equals(owner))) {
+            if (data.read(OWNER, UUIDUtil.CODEC).isPresent() || (pickupTarget != null && !pickupTarget.equals(owner))) {
                 continue;
             }
 
-            data.putUUID(OWNER, owner);
+            data.store(OWNER, UUIDUtil.CODEC, owner);
             if (pickupTarget == null) {
                 // Keep the drop from merging into an unrelated stack or being picked up in transit.
                 item.setTarget(owner);
@@ -107,11 +108,11 @@ public final class MagnetHandler {
         }
 
         CompoundTag data = item.getPersistentData();
-        if (!data.hasUUID(OWNER)) {
+        UUID owner = data.read(OWNER, UUIDUtil.CODEC).orElse(null);
+        if (owner == null) {
             return;
         }
 
-        UUID owner = data.getUUID(OWNER);
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
         if (!isEnabled() || player == null || player.level() != level || !player.isAlive() || player.isSpectator()
                 || !owner.equals(item.getTarget())) {
@@ -137,7 +138,7 @@ public final class MagnetHandler {
         Vec3 offset = player.position().add(0.0, 0.45, 0.0).subtract(item.position());
         double speed = Math.min(2.4, offset.length() * 0.4);
         item.setDeltaMovement(offset.normalize().scale(speed));
-        item.hasImpulse = true;
+        item.needsSync = true;
     }
 
     private static boolean isEnabled() {
@@ -145,12 +146,12 @@ public final class MagnetHandler {
     }
 
     private static void release(ItemEntity item, CompoundTag data, UUID owner) {
-        if (data.getBoolean(RESERVED_PICKUP) && owner.equals(item.getTarget())) {
+        if (data.getBooleanOr(RESERVED_PICKUP, false) && owner.equals(item.getTarget())) {
             item.setTarget(null);
         }
         data.remove(OWNER);
         data.remove(RESERVED_PICKUP);
         item.setDeltaMovement(Vec3.ZERO);
-        item.hasImpulse = true;
+        item.needsSync = true;
     }
 }

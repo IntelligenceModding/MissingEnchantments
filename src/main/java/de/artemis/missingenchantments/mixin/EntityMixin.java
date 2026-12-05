@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import de.artemis.missingenchantments.event.SilentStep;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -19,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Entity.class)
 public abstract class EntityMixin {
     @Inject(method = "canTrample", at = @At("HEAD"), cancellable = true)
-    private void missingenchantments$silentStepNoTrample(BlockState state, BlockPos pos, float fallDistance,
+    private void missingenchantments$silentStepNoTrample(ServerLevel level, BlockState state, BlockPos pos, double fallDistance,
             CallbackInfoReturnable<Boolean> cir) {
         if ((Object) this instanceof LivingEntity living && SilentStep.isActive(living)) {
             cir.setReturnValue(false);

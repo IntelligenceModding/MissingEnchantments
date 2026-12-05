@@ -7,7 +7,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.phys.Vec3;
@@ -32,7 +32,7 @@ public final class AccuracyHandler {
             return;
         }
         if (event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level)
-                || !(event.getEntity() instanceof AbstractArrow arrow) || arrow.getPersistentData().getBoolean(APPLIED)) {
+                || !(event.getEntity() instanceof AbstractArrow arrow) || arrow.getPersistentData().getBooleanOr(APPLIED, false)) {
             return;
         }
 
@@ -47,8 +47,8 @@ public final class AccuracyHandler {
         }
 
         Holder<Enchantment> accuracy = level.registryAccess()
-                .registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.ACCURACY);
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.ACCURACY);
         int enchantLevel = weapon.getEnchantmentLevel(accuracy);
         if (enchantLevel <= 0) {
             return;

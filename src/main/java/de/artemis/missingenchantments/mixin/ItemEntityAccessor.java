@@ -5,11 +5,12 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 import javax.annotation.Nullable;
-import java.util.UUID;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityReference;
 
 @Mixin(ItemEntity.class)
 public interface ItemEntityAccessor {
     @Nullable
     @Accessor("thrower")
-    UUID missingenchantments$getThrower();
+    EntityReference<Entity> missingenchantments$getThrower();
 }

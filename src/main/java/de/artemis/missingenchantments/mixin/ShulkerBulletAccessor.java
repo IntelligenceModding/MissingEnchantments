@@ -8,16 +8,13 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 import javax.annotation.Nullable;
-import java.util.UUID;
+import net.minecraft.world.entity.EntityReference;
 
 @Mixin(ShulkerBullet.class)
 public interface ShulkerBulletAccessor {
     @Accessor("finalTarget")
-    void missingenchantments$setFinalTarget(@Nullable Entity target);
-
-    @Accessor("targetId")
-    void missingenchantments$setTargetId(@Nullable UUID id);
+    void missingenchantments$setFinalTarget(@Nullable EntityReference<Entity> target);
 
     @Invoker("selectNextMoveDirection")
-    void missingenchantments$chooseDirection(@Nullable Direction.Axis axis);
+    void missingenchantments$chooseDirection(@Nullable Direction.Axis axis, Entity target);
 }

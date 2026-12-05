@@ -3,7 +3,7 @@ package de.artemis.missingenchantments.registry;
 import de.artemis.missingenchantments.MissingEnchantments;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 public final class ModEnchantments {
@@ -37,6 +37,6 @@ public final class ModEnchantments {
     }
 
     private static ResourceKey<Enchantment> key(String name) {
-        return ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(MissingEnchantments.MOD_ID, name));
+        return ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(MissingEnchantments.MOD_ID, name));
     }
 }

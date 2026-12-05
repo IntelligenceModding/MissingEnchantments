@@ -47,8 +47,8 @@ public final class AutoSmeltHandler {
 
         ServerLevel level = event.getLevel();
         Holder<Enchantment> autoSmelt = level.registryAccess()
-                .registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(ModEnchantments.AUTO_SMELT);
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.AUTO_SMELT);
         if (tool.getEnchantmentLevel(autoSmelt) <= 0) {
             return;
         }
@@ -84,9 +84,10 @@ public final class AutoSmeltHandler {
         if (stack.isEmpty()) {
             return null;
         }
-        return level.getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(stack), level)
-                .map(recipe -> recipe.value().getResultItem(level.registryAccess()))
+        SingleRecipeInput input = new SingleRecipeInput(stack);
+        return level.recipeAccess()
+                .getRecipeFor(RecipeType.SMELTING, input, level)
+                .map(recipe -> recipe.value().assemble(input, level.registryAccess()))
                 .filter(result -> !result.isEmpty())
                 .map(result -> result.copyWithCount(stack.getCount() * result.getCount()))
                 .orElse(null);
