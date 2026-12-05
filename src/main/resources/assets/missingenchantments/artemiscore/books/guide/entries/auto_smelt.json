@@ -1,0 +1,33 @@
+{
+  "name": "item.missingenchantments.guide.entry.auto_smelt.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:furnace",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.auto_smelt.name",
+      "text": "item.missingenchantments.guide.entry.auto_smelt.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:furnace",
+      "text": "item.missingenchantments.guide.entry.auto_smelt.page2"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:diamond_pickaxe",
+      "title": "item.missingenchantments.guide.entry.auto_smelt.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.auto_smelt.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.auto_smelt.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.auto_smelt.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.auto_smelt.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.auto_smelt.page3"
+    }
+  ]
+}

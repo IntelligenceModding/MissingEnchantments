@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.unbreaking.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.unbreaking.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.unbreaking.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:diamond_pickaxe",
+      "title": "item.missingenchantments.guide.entry.vanilla.unbreaking.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.unbreaking.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.unbreaking.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.unbreaking.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.unbreaking.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.unbreaking.compat"
+    }
+  ]
+}

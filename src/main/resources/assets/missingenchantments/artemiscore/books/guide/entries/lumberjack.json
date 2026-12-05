@@ -1,0 +1,37 @@
+{
+  "name": "item.missingenchantments.guide.entry.lumberjack.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:iron_axe",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "text": "item.missingenchantments.guide.entry.lumberjack.felling"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.lumberjack.stripping_title",
+      "text": "item.missingenchantments.guide.entry.lumberjack.stripping"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.lumberjack.natural_title",
+      "text": "item.missingenchantments.guide.entry.lumberjack.natural"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:iron_axe",
+      "title": "item.missingenchantments.guide.entry.lumberjack.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.lumberjack.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.lumberjack.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.lumberjack.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.lumberjack.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.lumberjack.compatibility"
+    }
+  ]
+}

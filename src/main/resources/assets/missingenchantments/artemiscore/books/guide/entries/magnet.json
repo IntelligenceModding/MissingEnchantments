@@ -1,0 +1,27 @@
+{
+  "name": "item.missingenchantments.guide.entry.magnet.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:hopper",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "text": "item.missingenchantments.guide.entry.magnet.effects"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:diamond_pickaxe",
+      "title": "item.missingenchantments.guide.entry.magnet.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.magnet.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.magnet.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.magnet.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.magnet.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.magnet.compatibility"
+    }
+  ]
+}

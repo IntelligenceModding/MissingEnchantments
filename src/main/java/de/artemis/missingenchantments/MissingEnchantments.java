@@ -4,6 +4,7 @@ import de.artemis.missingenchantments.config.Config;
 import de.artemis.missingenchantments.registry.ModAttachments;
 import de.artemis.missingenchantments.registry.ModBlocks;
 import de.artemis.missingenchantments.registry.ModCreativeTabs;
+import de.artemis.missingenchantments.registry.ModItems;
 import de.artemis.missingenchantments.registry.ModLootModifiers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -21,6 +22,7 @@ public final class MissingEnchantments {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         ModAttachments.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         ModLootModifiers.register(modEventBus);
     }

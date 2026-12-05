@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.swift_sneak.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.swift_sneak.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.swift_sneak.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:iron_leggings",
+      "title": "item.missingenchantments.guide.entry.vanilla.swift_sneak.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.swift_sneak.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.swift_sneak.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.swift_sneak.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.swift_sneak.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.swift_sneak.compat"
+    }
+  ]
+}

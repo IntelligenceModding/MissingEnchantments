@@ -25,6 +25,7 @@ public final class ModCreativeTabs {
                     .icon(() -> new ItemStack(Items.ENCHANTED_BOOK))
                     .displayItems((params, output) -> {
                         var enchantments = params.holders().lookupOrThrow(Registries.ENCHANTMENT);
+                        output.accept(ModItems.GUIDE.get().getDefaultInstance());
                         output.accept(enchantedBook(enchantments, ModEnchantments.AUTO_SMELT, 1));
                         output.accept(enchantedBook(enchantments, ModEnchantments.RESTORATION, 1));
                         output.accept(enchantedBook(enchantments, ModEnchantments.LAVA_WALKER, 1));

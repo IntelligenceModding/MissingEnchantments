@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  Every enchantment comes with an in-game Patchouli guide entry explaining what it does, what it applies to, how to obtain it, and how it interacts with other enchantments.
+  Every enchantment comes with an in-game Enchantments Guide entry explaining what it does, what it applies to, how to obtain it, and how it interacts with other enchantments.
 </p>
 
 <br>
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <strong>Patchouli is required</strong> on both the client and the server. It provides the in-game guide book listing every enchantment, what it applies to, and how to obtain it.
+  <strong>ArtemisCore is required</strong> on both the client and the server. It powers the in-game Enchantments Guide listing every enchantment, what it applies to, and how to obtain it.
 </p>
 
 <br>
@@ -130,7 +130,7 @@
 </p>
 
 <p align="center">
-  Built with NeoForge, with guide pages powered by Patchouli.<br>
+  Built with NeoForge, with guide pages powered by ArtemisCore.<br>
   Uses vanilla Minecraft textures and sounds.
 </p>
 

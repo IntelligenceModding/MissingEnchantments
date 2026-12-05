@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.channeling.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.channeling.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.channeling.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:trident",
+      "title": "item.missingenchantments.guide.entry.vanilla.channeling.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.channeling.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.channeling.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.channeling.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.channeling.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.channeling.compat"
+    }
+  ]
+}

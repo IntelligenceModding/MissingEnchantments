@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:iron_helmet",
+      "title": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.aqua_affinity.compat"
+    }
+  ]
+}

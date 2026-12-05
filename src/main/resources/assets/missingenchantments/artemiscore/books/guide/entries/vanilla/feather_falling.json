@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.feather_falling.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.feather_falling.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.feather_falling.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:iron_boots",
+      "title": "item.missingenchantments.guide.entry.vanilla.feather_falling.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.feather_falling.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.feather_falling.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.feather_falling.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.feather_falling.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.feather_falling.compat"
+    }
+  ]
+}

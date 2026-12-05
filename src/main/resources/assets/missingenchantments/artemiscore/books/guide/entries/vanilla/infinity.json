@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.infinity.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.infinity.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.infinity.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:bow",
+      "title": "item.missingenchantments.guide.entry.vanilla.infinity.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.infinity.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.infinity.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.infinity.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.infinity.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.infinity.compat"
+    }
+  ]
+}

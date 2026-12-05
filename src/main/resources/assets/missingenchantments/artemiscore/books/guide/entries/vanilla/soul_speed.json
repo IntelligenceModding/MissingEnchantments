@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.soul_speed.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.soul_speed.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.soul_speed.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:iron_boots",
+      "title": "item.missingenchantments.guide.entry.vanilla.soul_speed.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.soul_speed.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.soul_speed.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.soul_speed.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.soul_speed.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.soul_speed.compat"
+    }
+  ]
+}

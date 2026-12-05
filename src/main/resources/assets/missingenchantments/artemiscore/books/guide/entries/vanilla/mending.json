@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.mending.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.mending.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.mending.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:diamond_pickaxe",
+      "title": "item.missingenchantments.guide.entry.vanilla.mending.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.mending.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.mending.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.mending.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.mending.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.mending.compat"
+    }
+  ]
+}

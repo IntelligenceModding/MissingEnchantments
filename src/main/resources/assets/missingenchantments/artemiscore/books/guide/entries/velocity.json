@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.velocity.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:arrow",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.velocity.name",
+      "text": "item.missingenchantments.guide.entry.velocity.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:bow",
+      "title": "item.missingenchantments.guide.entry.velocity.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.velocity.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.velocity.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.velocity.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.velocity.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.velocity.page3"
+    }
+  ]
+}

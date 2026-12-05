@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.sharpness.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.sharpness.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.sharpness.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:diamond_sword",
+      "title": "item.missingenchantments.guide.entry.vanilla.sharpness.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.sharpness.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.sharpness.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.sharpness.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.sharpness.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.sharpness.compat"
+    }
+  ]
+}

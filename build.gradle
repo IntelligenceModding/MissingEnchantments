@@ -16,8 +16,10 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
     maven {
-        name = 'BlameJared'
-        url = 'https://maven.blamejared.com'
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
     }
 }
 
@@ -85,8 +87,7 @@ configurations {
 }
 
 dependencies {
-    compileOnly "vazkii.patchouli:Patchouli:${patchouli_version}:api"
-    runtimeOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+    implementation "curse.maven:artemis-core-1849428:${artemiscore_file_id}"
 }
 
 tasks.named('processResources', ProcessResources).configure {

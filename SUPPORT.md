@@ -6,7 +6,7 @@
 
 ## Installation and Gameplay Help
 
-This gameplay branch targets Minecraft 1.21.1 with NeoForge. Patchouli is required on both the client and the server. Check the [README](README.md) for the full list of enchantments, and the in-game Patchouli guide book for how each one works, what it applies to, and how to obtain it.
+This gameplay branch targets Minecraft 1.21.1 with NeoForge. ArtemisCore is required on both the client and the server. Check the [README](README.md) for the full list of enchantments, and the in-game Enchantments Guide for how each one works, what it applies to, and how to obtain it.
 
 For installation questions, modpack setup, gameplay questions, and help determining whether something is a bug, join the [Intelligence Modding Discord](https://discord.intelligence-modding.de/).
 
@@ -14,7 +14,7 @@ For installation questions, modpack setup, gameplay questions, and help determin
 
 Open the [Bug Report form](https://github.com/IntelligenceModding/MissingEnchantments/issues/new?template=bug_report.yml). Include:
 
-- Minecraft, NeoForge, Patchouli, and Missing Enchantments versions.
+- Minecraft, NeoForge, ArtemisCore, and Missing Enchantments versions.
 - Singleplayer, LAN, or dedicated-server environment; include both client and server versions for multiplayer problems.
 - The enchantment involved, its level, and the item it's applied to.
 - Steps to reproduce, expected behavior, and actual behavior.

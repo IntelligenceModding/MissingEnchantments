@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.respiration.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.respiration.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.respiration.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:iron_helmet",
+      "title": "item.missingenchantments.guide.entry.vanilla.respiration.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.respiration.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.respiration.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.respiration.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.respiration.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.respiration.compat"
+    }
+  ]
+}

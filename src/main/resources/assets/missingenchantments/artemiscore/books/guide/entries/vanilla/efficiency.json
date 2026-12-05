@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.vanilla.efficiency.name",
+  "category": "missingenchantments:vanilla_enchantments",
+  "icon": "minecraft:enchanted_book",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.efficiency.name",
+      "text": "item.missingenchantments.guide.entry.vanilla.efficiency.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:diamond_pickaxe",
+      "title": "item.missingenchantments.guide.entry.vanilla.efficiency.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.efficiency.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.efficiency.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.efficiency.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vanilla.efficiency.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vanilla.efficiency.compat"
+    }
+  ]
+}

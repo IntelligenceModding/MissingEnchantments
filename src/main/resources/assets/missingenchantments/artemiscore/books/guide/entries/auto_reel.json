@@ -1,0 +1,27 @@
+{
+  "name": "item.missingenchantments.guide.entry.auto_reel.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:fishing_rod",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "text": "item.missingenchantments.guide.entry.auto_reel.effects"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:fishing_rod",
+      "title": "item.missingenchantments.guide.entry.auto_reel.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.auto_reel.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.auto_reel.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.auto_reel.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.auto_reel.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.auto_reel.compatibility"
+    }
+  ]
+}

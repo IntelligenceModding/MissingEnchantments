@@ -1,0 +1,43 @@
+{
+  "name": "item.missingenchantments.guide.entry.vein_miner.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:diamond_pickaxe",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vein_miner.name",
+      "text": "item.missingenchantments.guide.entry.vein_miner.page1"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vein_miner.preview_title",
+      "text": "item.missingenchantments.guide.entry.vein_miner.preview"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vein_miner.cost_title",
+      "text": "item.missingenchantments.guide.entry.vein_miner.cost"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:diamond_pickaxe",
+      "title": "item.missingenchantments.guide.entry.vein_miner.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.vein_miner.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vein_miner.blocks_title",
+      "text": "item.missingenchantments.guide.entry.vein_miner.blocks"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vein_miner.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.vein_miner.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.vein_miner.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.vein_miner.page3"
+    }
+  ]
+}

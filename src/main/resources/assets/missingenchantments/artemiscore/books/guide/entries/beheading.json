@@ -1,0 +1,32 @@
+{
+  "name": "item.missingenchantments.guide.entry.beheading.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:skeleton_skull",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "text": "item.missingenchantments.guide.entry.beheading.effects"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.beheading.chances_title",
+      "text": "item.missingenchantments.guide.entry.beheading.chances"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:diamond_sword",
+      "title": "item.missingenchantments.guide.entry.beheading.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.beheading.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.beheading.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.beheading.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.beheading.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.beheading.compatibility"
+    }
+  ]
+}

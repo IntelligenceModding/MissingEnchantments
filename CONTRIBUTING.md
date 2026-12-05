@@ -37,17 +37,17 @@ On Windows:
 
 Run data generation and the build as separate commands so the build packages the newly generated resources. Release JARs are written to `build/libs/`.
 
-Use `runClient` or `runServer` with the wrapper for development launches. Patchouli is required on both sides and is already pulled in by the development runtime.
+Use `runClient` or `runServer` with the wrapper for development launches. ArtemisCore is required on both sides and is already pulled in by the development runtime.
 
 ## Project Structure
 
 - `src/main/java/de/artemis/missingenchantments/` contains the mod entry point and Java sources.
 - `src/main/resources/META-INF/neoforge.mods.toml` holds the mod metadata. Gradle fills its placeholders from `gradle.properties`.
-- `src/main/resources/assets/missingenchantments/` holds client assets such as translations and the Patchouli guide book.
+- `src/main/resources/assets/missingenchantments/` holds client assets such as translations and the Enchantments Guide book.
 - `src/main/resources/data/missingenchantments/` is the namespace for hand-written gameplay data, including enchantment definitions.
 - `src/generated/resources/` is the output directory for data generation. Do not commit the generator's `.cache/` directory.
 
-When adding or changing an enchantment, update its Patchouli guide entry and translation keys alongside the enchantment definition.
+When adding or changing an enchantment, update its Enchantments Guide entry and translation keys alongside the enchantment definition.
 
 ## Pull Requests
 

@@ -1,0 +1,28 @@
+{
+  "name": "item.missingenchantments.guide.entry.accuracy.name",
+  "category": "missingenchantments:enchantments",
+  "icon": "minecraft:bow",
+  "pages": [
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.accuracy.name",
+      "text": "item.missingenchantments.guide.entry.accuracy.page1"
+    },
+    {
+      "type": "artemiscore:spotlight",
+      "item": "minecraft:bow",
+      "title": "item.missingenchantments.guide.entry.accuracy.applies_to_title",
+      "text": "item.missingenchantments.guide.entry.accuracy.applies_to"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.accuracy.obtaining_title",
+      "text": "item.missingenchantments.guide.entry.accuracy.obtaining"
+    },
+    {
+      "type": "artemiscore:text",
+      "title": "item.missingenchantments.guide.entry.accuracy.compatibility_title",
+      "text": "item.missingenchantments.guide.entry.accuracy.page3"
+    }
+  ]
+}
